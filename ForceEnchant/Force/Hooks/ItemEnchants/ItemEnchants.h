@@ -18,7 +18,7 @@ namespace ItemEnchantsHook {
 		canEnchant() : Hook("ItemEnchants::canEnchant") {};
 		static EnchantResult* handle(__int64 _this, EnchantResult* result, EnchantMentInstance* en, bool allowNonVanilla);
 		bool Initialize() override {
-			uintptr_t address = SigScan("41 57 41 56 41 55 41 54 56 57 53 48 83 EC 20 4C 89 C7 48 89 D6 40"); //26.60
+			uintptr_t address = SigScan("55 41 57 41 56 41 55 41 54 56 57 53 48 83 EC 48 48 8D 6C 24 40 0F 29 75 F0 48 C7 45 E8 FE FF FF FF 4C 89 C7 48 89 D6"); //26.60
 			return CreateHook(funcPtr, address, handle);
 		}
 	};
